@@ -1,6 +1,5 @@
 import os
 import requests
-import json
 
 url = "https://api.mtd.dev/stops/IU/departures"
 custom_headers = {"accept": "application/json", 
@@ -9,15 +8,23 @@ custom_headers = {"accept": "application/json",
 
 response = requests.get(url=url, params=None, headers=custom_headers, timeout=10)
 
+# Read
 print(response.status_code)
 
-json_rep = response.json()
-
+# Check if API_KEY worked too
 print(len(os.environ["API_KEY"]) != 0)
 
+# Get text
+if response.status_code == 200:
+    json_rep = response.json()
+    # The reply
+    print(json_rep)
+    for item in json_rep['result']:
+        print("Route: " + item["headsign"])
+        print("Scheduled Time: " + item["scheduledDeparture"])
+        print("Estimated Time: " + item["estimatedDeparture"])
 
-for item in json_rep['result']:
-    print(item["headsign"])
+
 
 
 
