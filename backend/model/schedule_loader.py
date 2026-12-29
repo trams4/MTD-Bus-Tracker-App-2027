@@ -1,7 +1,10 @@
 import csv
 import sqlite3
+from pathlib import Path
 
-con = sqlite3.connect("recorder.db")
+DATA = Path(__file__).parent / "data"
+
+con = sqlite3.connect(DATA / "recorder.db")
 with con:
     cur = con.cursor()
 
@@ -14,7 +17,7 @@ cur.execute("""
     )
 """)
 
-with open("stops.txt", mode="r", newline="") as file: 
+with open(DATA / "stops.txt", mode="r", newline="") as file: 
     stops1 = csv.DictReader(file)
 
     for row in stops1:
@@ -32,7 +35,7 @@ cur.execute("""
     )
 """)
 
-with open("trips.txt", mode="r", newline="") as file:
+with open(DATA / "trips.txt", mode="r", newline="") as file:
     trips1 = csv.DictReader(file)
 
     for row in trips1:
@@ -50,7 +53,7 @@ cur.execute("""
     )
 """)
 
-with open("stop_times.txt", mode="r", newline="") as file:
+with open(DATA / "stop_times.txt", mode="r", newline="") as file:
     times1 = csv.DictReader(file)
 
     for row in times1:
@@ -73,7 +76,7 @@ cur.execute("""
     )
 """)
 
-with open("calendar.txt", mode="r", newline="") as file:
+with open(DATA / "calendar.txt", mode="r", newline="") as file:
     calendar1 = csv.DictReader(file)
 
     for row in calendar1:
@@ -90,7 +93,7 @@ cur.execute("""
     )
 """)
 
-with open("calendar_dates.txt", mode="r", newline="") as file:
+with open(DATA / "calendar_dates.txt", mode="r", newline="") as file:
     dates1 = csv.DictReader(file)
 
     for row in dates1:

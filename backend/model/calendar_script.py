@@ -1,7 +1,10 @@
 import sqlite3
+from pathlib import Path
+
+DATA = Path(__file__).parent / "data"
 
 
-con = sqlite3.connect("recorder.db")
+con = sqlite3.connect(DATA / "recorder.db")
 with con:
     cur = con.cursor()
 

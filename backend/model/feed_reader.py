@@ -1,13 +1,16 @@
 from google.transit import gtfs_realtime_pb2
 import sqlite3
 import time
+from pathlib import Path
+
+DATA = Path(__file__).parent / "data"
 
 feed = gtfs_realtime_pb2.FeedMessage()
 with open("feed.pb", mode="rb") as file:
     feedpbr = file.read()
 feed.ParseFromString(feedpbr)
 
-con = sqlite3.connect("buses.db")
+con = sqlite3.connect(DATA / "buses.db")
 with con:
     cur = con.cursor()
 

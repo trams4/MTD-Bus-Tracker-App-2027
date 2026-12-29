@@ -3,11 +3,14 @@ from google.protobuf.message import DecodeError
 import sqlite3
 import requests
 import time
+from pathlib import Path
+
+DATA = Path(__file__).parent / "data"
 
 url = "https://gtfs-rt.mtd.org/trip-updates"
 cheaders = {"accept": "application/protobuf"}
 
-con = sqlite3.connect("recorder.db")
+con = sqlite3.connect(DATA / "recorder.db")
 with con:
     cur = con.cursor()
 

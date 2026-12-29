@@ -2,3 +2,4 @@
 *.db
 *.pb
 .DS_Store
+__pycache__/
