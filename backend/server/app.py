@@ -1,4 +1,4 @@
-from flask import Flask, jsonify, request
+from flask import Flask, jsonify, request, render_template
 import closest_stops as c
 
 app = Flask(__name__)
@@ -21,6 +21,10 @@ def curr_location():
     l = c.closest_stops(lat=lat, lon=lon)
 
     return jsonify(l), 200
+
+@app.route("/")
+def hello():
+    return render_template("index.html")
 
 if __name__ == "__main__":
     app.run(port=5001, debug=False)
